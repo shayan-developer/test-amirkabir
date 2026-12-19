@@ -53,10 +53,11 @@ button:disabled{cursor:default}
 .slide--closing .closing-image{inset:0}
 .slide--opposition .opposition-content{justify-content:flex-end;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 .slide--opposition .compact-list li{border-bottom:0;padding-bottom:0}
-.bottombar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:16px}
+.bottombar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:22px 18px;column-gap:24px;row-gap:6px;align-content:end;height:calc(74px + env(safe-area-inset-bottom));padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .bottombar .progress-track{width:100%;grid-column:1;grid-row:1}
-.presenter-credit{grid-column:2;grid-row:1;justify-self:center;text-align:center;white-space:nowrap;font-size:10px;line-height:1.8;color:var(--muted)}
-.bottombar .slide-counter{grid-column:3;grid-row:1;justify-self:end}
+.presenter-credit{grid-column:1 / -1;grid-row:2;justify-self:center;text-align:center;white-space:nowrap;font-size:10px;line-height:1.8;color:var(--muted)}
+.bottombar .slide-counter{grid-column:2;grid-row:1;justify-self:end}
+.bottombar .gesture-hint{bottom:calc(70px + env(safe-area-inset-bottom))}
 .scene-content{padding-top:calc(clamp(104px,13dvh,132px) + env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .opening-content{padding-top:100px;padding-bottom:calc(clamp(145px,19dvh,175px) + env(safe-area-inset-bottom))}
 .slide-caption{bottom:calc(86px + env(safe-area-inset-bottom));font-size:9px;line-height:1.9;max-width:290px}

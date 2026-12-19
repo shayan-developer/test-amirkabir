@@ -24,8 +24,13 @@
   }
   function navigate(next) {
     next = Math.max(0, Math.min(9, next));
+    if (next === index) return;
+    // Update the presenter window immediately. The main deck may be asleep,
+    // backgrounded or running in a browser without BroadcastChannel support.
+    index = next;
+    changedAt = Date.now();
+    render();
     if (connected) channel.postMessage({ type: 'navigate', index: next });
-    else { index = next; changedAt = Date.now(); render(); }
   }
   channel?.addEventListener('message', ({ data }) => {
     if (data?.type !== 'state' || !Number.isInteger(data.index) || data.index < 0 || data.index > 9) return;
@@ -38,8 +43,10 @@
   $('presenter-next').addEventListener('click', () => navigate(index + 1));
   $('presenter-previous').addEventListener('click', () => navigate(index - 1));
   $('presenter-play').addEventListener('click', () => {
+    playing = !playing;
+    render();
     if (connected) channel.postMessage({ type: 'play' });
-    else $('presenter-connection').textContent = 'برای پخش خودکار، پنجرهٔ اصلی ارائه را باز نگه دارید.';
+    else $('presenter-connection').textContent = 'برای همگام‌سازی پخش خودکار، پنجرهٔ اصلی ارائه را باز نگه دارید.';
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === ' ' && event.target.closest('button,a')) return;

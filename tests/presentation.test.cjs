@@ -131,6 +131,8 @@ test('requested slide polish and the shared centered presenter credit are presen
   assert.match(css, /\.slide--closing \.closing-image\{inset:0\}/);
   assert.equal(document.querySelector('.bottombar .presenter-credit').textContent, 'ارائه دهنده لیلا کرمانی');
   assert.match(css, /\.presenter-credit\{[^}]*text-align:center/);
+  assert.match(css, /\.presenter-credit\{grid-column:1 \/ -1;grid-row:2;/);
+  assert.equal(document.querySelector('.bottombar').lastElementChild.className, 'presenter-credit');
 });
 
 test('engine initializes without GSAP and keeps exactly one scene active', () => {
