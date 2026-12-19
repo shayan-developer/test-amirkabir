@@ -1,0 +1,13 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const content = require('../src/content.js');
+const root = path.resolve(__dirname, '..');
+const fa = (value) => String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit]);
+const url = (asset) => `https://commons.wikimedia.org/wiki/${encodeURIComponent(asset.source.replaceAll(' ', '_'))}`;
+const notes = ['# متن کامل راوی · امیرکبیر', '', 'مدت پیشنهادی: ۵ دقیقه، شامل مکث‌های روایی. این زمان با اجرای زندهٔ گوینده هنوز سنجیده نشده است. ارائه صدای ضبط‌شده ندارد.', '', ...content.slides.flatMap((slide, index) => [`## صحنهٔ ${fa(index + 1)} · ${slide.title}`, '', `زمان پیشنهادی: ${fa(slide.duration)} ثانیه`, '', slide.narration, '', ...(slide.note ? [`یادداشت پژوهشی: ${slide.note}`, ''] : [])])];
+fs.writeFileSync(path.join(root, 'SPEAKER_NOTES.md'), notes.join('\n'));
+const assets = content.assets.map((asset) => ({ ...asset, originalSourceURL: url(asset), localPath: `public/assets/history/${asset.file}`, changes: 'Resized and converted to WebP; CSS crop, darkening and color treatment at display time.' }));
+fs.writeFileSync(path.join(root, 'public/assets/history-manifest.json'), JSON.stringify(assets, null, 2));
+const credits = ['# شناسنامه و مجوز تصاویر', '', 'همهٔ فایل‌های زیر واقعاً در پروژه ذخیره شده‌اند و ارائه فقط همین نسخه‌های محلی WebP را بارگذاری می‌کند. تصاویر برای موبایل تغییر اندازه و فشرده شده‌اند. برش، تیرگی و رنگ‌پردازی نمایشی در CSS اعمال می‌شود. هیچ تصویر تولیدشده با هوش مصنوعی استفاده نشده است.', '', ...assets.flatMap((asset) => [`## ${asset.title}`, '', `- فایل: \`${asset.localPath}\``, `- خالق: ${asset.author}`, `- زمینه: ${asset.kind}`, `- [صفحهٔ اصلی و اطلاعات پرونده](${asset.originalSourceURL})`, `- [${asset.license}](${asset.licenseURL})`, `- صحنه: ${asset.slides.map(fa).join(' و ')}`, '']), '## فونت و کتابخانهٔ حرکت', '', '- وزیرمتن، اثر صابر راستی‌کردار و مشارکت‌کنندگان؛ مجوز آزاد فونت سیل، نسخهٔ ۱٫۱. متن مجوز در `public/vendor/Vazirmatn-OFL.txt` نگه‌داری می‌شود.', '- جی‌سَپ، نسخهٔ ۳٫۱۲٫۵، اثر گرین‌ساک. فایل محلی رسمی و یادداشت حق‌نشر در ابتدای آن حفظ شده است. [شرایط مجوز](https://gsap.com/standard-license/).'];
+fs.writeFileSync(path.join(root, 'ATTRIBUTIONS.md'), credits.join('\n'));
+console.log('Exported narration and asset documentation.');
